@@ -8,6 +8,7 @@ import Payments from './pages/Payments'
 import Settings from './pages/Settings'
 import { useState } from 'react'
 import { Toaster } from "@/components/ui/sonner"
+import Plans from './pages/Plans'
 
 function App() {
   const [dark, setDark] = useState(false)
@@ -25,6 +26,7 @@ function App() {
             <Route path="/members" element={<Members />} />
             <Route path="/payments" element={<Payments />} />
             <Route path="/settings" element={<Settings />} />
+            <Route path="/plans" element={<Plans />} />
           </Routes>
         </div>
       </div>

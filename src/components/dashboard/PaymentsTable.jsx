@@ -54,9 +54,9 @@ export default function PaymentsTable() {
             </TableRow>
           </TableHeader>
 
-          <TableBody>
+          <TableBody >
             {payments.map((payment, index) => (
-              <TableRow key={index}>
+              <TableRow key={index}  className="bg-red-50 hover:bg-yellow-50">
                 <TableCell>{payment.name}</TableCell>
                 <TableCell>{payment.plan}</TableCell>
                 <TableCell>₹{payment.amount}</TableCell>
