@@ -1,12 +1,13 @@
+import { useState, useEffect } from "react"
 import {
   Dialog,
   DialogContent,
   DialogHeader,
   DialogTitle,
-} from "@/components/ui/dialog";
-import { Input } from "@/components/ui/input";
-import { Button } from "@/components/ui/button";
-import { useState, useEffect } from "react";
+} from "@/components/ui/dialog"
+import { Button } from "@/components/ui/button"
+import { Input } from "@/components/ui/input"
+import { Label } from "@/components/ui/label"
 
 export default function EditProfileModal({
   open,
@@ -14,119 +15,120 @@ export default function EditProfileModal({
   profile,
   setProfile,
 }) {
-  const [form, setForm] = useState(profile);
-  const [preview, setPreview] = useState(profile.logo);
-  const [errors, setErrors] = useState({});
+  const [form, setForm] = useState(profile)
 
-  // Sync when modal opens
+  const [errors, setErrors] = useState({})
+
   useEffect(() => {
-    setForm(profile);
-    setPreview(profile.logo);
-  }, [profile, open]);
-
-  const resetForm = () => {
-    setForm(profile);
-    setPreview(profile.logo);
-    setErrors({});
-  };
-
-  const handleSave = () => {
-    if (!validate()) return;
-
-    setProfile(form);
-    resetForm();
-    setOpen(false);
-  };
+    if (open) {
+      setForm(profile)
+      setErrors({})
+    }
+  }, [open, profile])
 
   const validate = () => {
-    let newErrors = {};
+    let newErrors = {}
 
-    // Gym Name
-    if (!form.gymName || !/^[A-Za-z\s]+$/.test(form.gymName)) {
-      newErrors.gymName = "Only letters allowed";
+    if (!form.gymName.trim()) newErrors.gymName = "Gym name required"
+    if (!form.owner.trim()) newErrors.owner = "Owner name required"
+
+    if (!/^\d{10}$/.test(form.phone))
+      newErrors.phone = "Enter valid 10-digit phone"
+
+    if (!form.address.trim()) newErrors.address = "Address required"
+
+    return newErrors
+  }
+
+  const handleSave = () => {
+    const validation = validate()
+    if (Object.keys(validation).length > 0) {
+      setErrors(validation)
+      return
     }
 
-    // Owner
-    if (!form.owner || !/^[A-Za-z\s]+$/.test(form.owner)) {
-      newErrors.owner = "Only letters allowed";
-    }
-
-    // Phone
-    if (!/^[0-9]{10}$/.test(form.phone)) {
-      newErrors.phone = "Enter valid 10-digit number";
-    }
-
-    setErrors(newErrors);
-    return Object.keys(newErrors).length === 0;
-  };
+    setProfile(form)
+    setOpen(false)
+  }
 
   return (
-    <Dialog
-      open={open}
-      onOpenChange={(val) => {
-        if (!val) resetForm();
-        setOpen(val);
-      }}
-    >
-      {/* FIX: Changed h-[520px] to max-h-[520px] and added overflow-hidden */}
-      <DialogContent className="w-[90%] max-w-md max-h-[520px] rounded-2xl p-0 flex flex-col overflow-hidden">
-        {/* Header: shrink-0 keeps it from squishing */}
-        <DialogHeader className="p-4 border-b shrink-0">
+    <Dialog open={open} onOpenChange={setOpen}>
+      <DialogContent className="w-[90%] max-w-md h-[520px] flex flex-col rounded-2xl">
+
+        <DialogHeader>
           <DialogTitle>Edit Profile</DialogTitle>
         </DialogHeader>
 
-        {/* Body: Removed flex-1 so it doesn't force a gap. Added overflow-y-auto */}
-        <div className="overflow-y-auto p-4 space-y-4">
-          {/* Owner Name */}
-          <div className="space-y-1">
-            <Input
-              placeholder="Owner Name"
-              value={form.owner}
-              onChange={(e) => setForm({ ...form, owner: e.target.value })}
-            />
-            <div className="min-h-[20px]">
-              {errors.owner && (
-                <p className="text-red-500 text-sm">{errors.owner}</p>
-              )}
-            </div>
-          </div>
+        {/* FORM */}
+        <div className="flex-1 overflow-y-auto space-y-3 pr-1">
 
           {/* Gym Name */}
-          <div className="space-y-1">
+          <div>
+            <Label className="mb-3">Gym Name</Label>
             <Input
-              placeholder="Gym Name"
               value={form.gymName}
-              onChange={(e) => setForm({ ...form, gymName: e.target.value })}
+              onChange={(e) =>
+                setForm({ ...form, gymName: e.target.value })
+              }
             />
-            <div className="min-h-[20px]">
-              {errors.gymName && (
-                <p className="text-red-500 text-sm">{errors.gymName}</p>
-              )}
-            </div>
+            <p className="text-red-500 text-xs min-h-[16px]">
+              {errors.gymName}
+            </p>
+          </div>
+
+          {/* Owner */}
+          <div>
+            <Label className="mb-3">Owner</Label>
+            <Input
+              value={form.owner}
+              onChange={(e) =>
+                setForm({ ...form, owner: e.target.value })
+              }
+            />
+            <p className="text-red-500 text-xs min-h-[16px]">
+              {errors.owner}
+            </p>
           </div>
 
           {/* Phone */}
-          <div className="space-y-1">
+          <div>
+            <Label className="mb-3">Phone</Label>
             <Input
-              placeholder="Phone"
+              type="number"
               value={form.phone}
-              onChange={(e) => setForm({ ...form, phone: e.target.value })}
+              onChange={(e) =>
+                setForm({ ...form, phone: e.target.value })
+              }
             />
-            <div className="min-h-[20px]">
-              {errors.phone && (
-                <p className="text-red-500 text-sm">{errors.phone}</p>
-              )}
-            </div>
+            <p className="text-red-500 text-xs min-h-[16px]">
+              {errors.phone}
+            </p>
           </div>
+
+          {/* Address */}
+          <div>
+            <Label className="mb-3">Address</Label>
+            <Input
+              value={form.address}
+              onChange={(e) =>
+                setForm({ ...form, address: e.target.value })
+              }
+            />
+            <p className="text-red-500 text-xs min-h-[16px]">
+              {errors.address}
+            </p>
+          </div>
+
         </div>
 
-        {/* Footer: shrink-0 and mt-auto ensures it sits right under the inputs or at the very bottom */}
-        <div className="p-4 border-t shrink-0 bg-white dark:bg-zinc-950 mt-auto">
-          <Button className="w-full" onClick={handleSave}>
+        {/* FOOTER BUTTON */}
+        <div className="pt-3">
+          <Button onClick={handleSave} className="w-full">
             Save Changes
           </Button>
         </div>
+
       </DialogContent>
     </Dialog>
-  );
+  )
 }
