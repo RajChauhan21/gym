@@ -79,13 +79,14 @@
   * {
     @apply border-border outline-ring/50;
   } */
-  body {
-    @apply bg-background text-foreground;
-  }
-  /* html {
+body {
+  @apply bg-background text-foreground;
+}
+
+/* html {
     @apply font-sans;
   } */
-/* } */ 
+/* } */
 @layer base {
   :root {
     --background: 0 0% 100%;
@@ -115,6 +116,57 @@
     --border: 214 32% 91%;
     --input: 214 32% 91%;
     --ring: 222 47% 11%;
+
+    --sidebar-background: 0 0% 100%;
+    --sidebar-foreground: 222 47% 11%;
+    --sidebar-primary: 222 47% 11%;
+    --sidebar-primary-foreground: 210 40% 98%;
+    --sidebar-accent: 210 40% 96%;
+    --sidebar-accent-foreground: 222 47% 11%;
+    --sidebar-border: 214 32% 91%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+
+    --sidebar-width: 16rem;
+    --sidebar-width-icon: 3rem;
+
+    [data-sidebar-inset] {
+      margin-left: var(--sidebar-width);
+    }
+
+    [data-sidebar-collapsed="true"] [data-sidebar-inset] {
+      margin-left: var(--sidebar-width-icon);
+    }
+
+    [data-sidebar="sidebar"][data-mobile="true"] {
+      animation-duration: 700ms !important;
+      transition-duration: 700ms !important;
+    }
+
+    [data-state="open"][data-slot="sheet-content"] {
+      animation-name: enter;
+      animation-duration: 700ms !important;
+    }
+
+    [data-radix-collection-item]+div[fixed] {
+      animation-duration: 700ms !important;
+    }
+
+  }
+
+  .dark {
+    /* Existing dark mode variables... */
+    --background: 240 10% 3.9%;
+    --foreground: 0 0% 98%;
+
+    /* Sidebar Dark Mode Variables */
+    --sidebar-background: 240 10% 3.9%;
+    --sidebar-foreground: 240 4.8% 95.9%;
+    --sidebar-primary: 224.3 76.3% 48%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 240 3.7% 15.9%;
+    --sidebar-accent-foreground: 240 4.8% 95.9%;
+    --sidebar-border: 240 3.7% 15.9%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
   }
 
   body {

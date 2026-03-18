@@ -1,43 +1,35 @@
-import { Avatar, AvatarFallback } from "@/components/ui/avatar"
-import { Menu, Moon, Sun } from "lucide-react"
-import { useEffect, useState } from "react"
+import { SidebarTrigger } from "@/components/ui/sidebar"
+import { Button } from "@/components/ui/button"
+import { Moon, Sun } from "lucide-react"
+import { useState } from "react"
 
-export default function Topbar({ setOpen, setDark, dark }) {
-  // const [dark, setDark] = useState(false)
+export default function Topbar() {
+  const [dark, setDark] = useState(false)
 
-  useEffect(() => {
-    if (dark) {
-      document.documentElement.classList.add("dark")
-    } else {
-      document.documentElement.classList.remove("dark")
-    }
-  }, [dark])
+  const toggleDark = () => {
+    setDark(!dark)
+    document.documentElement.classList.toggle("dark")
+  }
 
   return (
-    <div className="w-full flex justify-between items-center p-4 border-b bg-white dark:bg-black">
-      
+    <header className="flex items-center justify-between p-4 border-b bg-white dark:bg-black dark:border-gray-700">
+
+      {/* Left side */}
       <div className="flex items-center gap-3">
-        <button className="md:hidden" onClick={() => setOpen(true)}>
-          <Menu className="dark:text-white"/>
-        </button>
+        {/* Mobile Hamburger */}
+        <SidebarTrigger className="md:hidden" />
 
-        <input
-          type="text"
-          placeholder="Search..."
-          className="border rounded-lg px-3 py-2 w-40 md:w-80 dark:bg-black dark:border-gray-700"
-        />
+        <h1 className="text-lg font-semibold">Dashboard</h1>
       </div>
 
-      <div className="flex items-center gap-4">
-        {/* Dark mode toggle */}
-        <button onClick={() => setDark(!dark)}>
-          {dark ? <Sun className="text-white"/> : <Moon className="text-gray-800" />}
-        </button>
-
-        <Avatar>
-          <AvatarFallback>RC</AvatarFallback>
-        </Avatar>
-      </div>
-    </div>
+      {/* Right side */}
+      <Button variant="ghost" size="icon" onClick={toggleDark}>
+        {dark ? (
+          <Sun className="w-5 h-5 text-white" />
+        ) : (
+          <Moon className="w-5 h-5" />
+        )}
+      </Button>
+    </header>
   )
 }
