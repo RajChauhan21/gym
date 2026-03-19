@@ -12,37 +12,48 @@ import Plans from "./pages/Plans";
 import { SidebarProvider, SidebarInset } from "@/components/ui/sidebar";
 import { AppSidebar } from "./components/dashboard/AppSidebar";
 import { TooltipProvider } from "@/components/ui/tooltip";
+import { useTheme } from "./contexts/ThemeContext";
+import LandingPage from "./pages/LandingPage";
+import { SideBarLayout } from "./pages/SideBarLayout";
+
+
 
 function App() {
-  const [dark, setDark] = useState(false);
+  // const [dark, setDark] = useState(false);
   const [open, setOpen] = useState(false);
+  const { dark, toggleDark } = useTheme();
   return (
     <TooltipProvider>
       <BrowserRouter>
-        {/* SidebarProvider manages the state and CSS variables */}
-        <SidebarProvider
-          defaultOpen
-          style={{ "--sidebar-width-mobile": "100px" }}
-        >
-          <AppSidebar />
+        <Routes>
+          <Route path="/" element={<LandingPage />} />
+          <Route element={<SideBarLayout />}>
+            <Route path="/dashboard" element={<Dashboard />} />
+            <Route path="/members" element={<Members />} />
+            <Route path="/payments" element={<Payments />} />
+            <Route path="/plans" element={<Plans />} />
+            <Route path="/settings" element={<Settings />} />
+          </Route>
+        </Routes>
 
-          {/* SidebarInset automatically adds margin-left on desktop */}
-          <SidebarInset className="flex flex-col min-h-screen bg-gray-100 dark:bg-black">
-            <Topbar />
-
-            <main className="flex-1 p-4 md:p-6">
-              <Routes>
-                <Route path="/" element={<Dashboard />} />
-                <Route path="/members" element={<Members />} />
-                <Route path="/payments" element={<Payments />} />
-                <Route path="/plans" element={<Plans />} />
-                <Route path="/settings" element={<Settings />} />
-              </Routes>
-            </main>
-          </SidebarInset>
-        </SidebarProvider>
-
-        <Toaster position="top-center" theme={dark ? "dark" : "light"} />
+        <Toaster
+          position="top-center"
+          // 🔥 Inverse logic: If app is dark, toast is light. If app is light, toast is dark.
+          theme={dark ? "light" : "dark"}
+          richColors
+          toastOptions={{
+            style: {
+              // 🟢 In Light Mode (App): Background is Black, Text is White
+              // 🌑 In Dark Mode (App): Background is White, Text is Black
+              background: dark ? "#ffffff" : "#000000",
+              color: dark ? "#000000" : "#ffffff",
+              border: dark ? "1px solid #e5e7eb" : "1px solid #333333",
+              borderRadius: "12px",
+              fontSize: "14px",
+              fontWeight: "500",
+            },
+          }}
+        />
       </BrowserRouter>
     </TooltipProvider>
   );

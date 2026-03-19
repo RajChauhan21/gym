@@ -40,7 +40,7 @@ export default function Plans() {
       {/* Header + Add Plan Button */}
       <div className="flex justify-between items-center mb-4">
         <h2 className="text-xl font-semibold mb-4 dark:text-white">Plans</h2>
-        <AddPlanModal
+        <AddPlanModal className="dark:bg-white"
           open={modalOpen}
           setOpen={setModalOpen}
           plans={plans}

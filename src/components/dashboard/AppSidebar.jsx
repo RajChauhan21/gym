@@ -34,18 +34,26 @@ import {
 import { LogOut, UserPen } from "lucide-react";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { ChevronsUpDown, Dumbbell } from "lucide-react";
+import { useProfile } from "../../contexts/ProfileContext";
 const items = [
-  { title: "Dashboard", url: "/", icon: LayoutDashboard },
+  { title: "Dashboard", url: "/dashboard", icon: LayoutDashboard },
   { title: "Members", url: "/members", icon: Users },
   { title: "Payments", url: "/payments", icon: CreditCard },
   { title: "Plans", url: "/plans", icon: Package },
   { title: "Settings", url: "/settings", icon: Settings },
 ];
 
+const getInitials = (name) => {
+  if (!name) return "GY";
+  const parts = name.trim().split(/\s+/);
+  if (parts.length === 1) return parts[0].substring(0, 2).toUpperCase();
+  return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
+};
+
 export function AppSidebar() {
   const location = useLocation();
   const { setOpenMobile, isMobile } = useSidebar();
-
+  const { profile } = useProfile();
   const handleMobileClose = () => {
     if (isMobile) {
       setOpenMobile(false); // ✅ Closes the mobile sidebar
@@ -60,13 +68,14 @@ export function AppSidebar() {
             <SidebarMenuButton size="lg" className="hover:bg-transparent">
               {/* Company Logo Container */}
               <div className="flex aspect-square size-8 items-center justify-center rounded-lg bg-sidebar-primary text-sidebar-primary-foreground">
-                <Dumbbell className="size-5" />
+                {/* <Dumbbell className="size-5" /> */}
+                <img src={profile.logo} alt="Logo" className="rounded-sm" />
               </div>
 
               {/* Company Name & Tagline */}
               <div className="grid flex-1 text-left text-sm leading-tight group-data-[collapsible=icon]:hidden">
                 <span className="truncate font-bold text-sidebar-foreground">
-                  IRON FORGE GYM
+                  {profile.gymName}
                 </span>
                 <span className="truncate text-xs text-sidebar-foreground/60">
                   Premium Fitness
@@ -114,11 +123,11 @@ export function AppSidebar() {
                   <Avatar className="h-8 w-8 rounded-lg">
                     <AvatarImage src="/owner.jpg" alt="Rahul" />
                     <AvatarFallback className="rounded-lg bg-primary text-primary-foreground">
-                      RS
+                      {getInitials(profile.owner)}
                     </AvatarFallback>
                   </Avatar>
                   <div className="grid flex-1 text-left text-sm leading-tight group-data-[collapsible=icon]:hidden">
-                    <span className="truncate font-semibold">Rahul Sharma</span>
+                    <span className="truncate font-semibold">{profile.owner}</span>
                     <span className="truncate text-xs opacity-60">Admin</span>
                   </div>
                   <ChevronsUpDown className="ml-auto size-4 group-data-[collapsible=icon]:hidden" />
@@ -133,24 +142,6 @@ export function AppSidebar() {
                   align="end"
                   sideOffset={8} // Slightly more gap to clear the sidebar edge
                 >
-                  <DropdownMenuLabel className="p-0 font-normal">
-                    <div className="flex items-center gap-2 px-1 py-1.5 text-left text-sm">
-                      <Avatar className="h-8 w-8 rounded-lg">
-                        <AvatarFallback className="rounded-lg bg-primary text-primary-foreground">
-                          RS
-                        </AvatarFallback>
-                      </Avatar>
-                      <div className="grid flex-1 text-left text-sm leading-tight">
-                        <span className="truncate font-semibold">
-                          Rahul Sharma
-                        </span>
-                        <span className="truncate text-xs opacity-60">
-                          Admin
-                        </span>
-                      </div>
-                    </div>
-                  </DropdownMenuLabel>
-                  <DropdownMenuSeparator />
 
                   {/* Edit Profile Link */}
                   <DropdownMenuItem asChild className="cursor-pointer">
@@ -168,7 +159,7 @@ export function AppSidebar() {
 
                   {/* Logout Button */}
                   <DropdownMenuItem onClick={handleMobileClose} className="text-red-500 cursor-pointer focus:bg-red-50 dark:focus:bg-red-950">
-                    <LogOut className="size-4"  />
+                    <LogOut className="size-4" />
                     <span>Log out</span>
                   </DropdownMenuItem>
                 </DropdownMenuContent>

@@ -8,7 +8,7 @@ import {
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
-
+import {toast} from "sonner"
 export default function EditProfileModal({
   open,
   setOpen,
@@ -18,7 +18,7 @@ export default function EditProfileModal({
   const [form, setForm] = useState(profile)
 
   const [errors, setErrors] = useState({})
-
+  const [loading, setLoading] = useState(false)
   useEffect(() => {
     if (open) {
       setForm(profile)
@@ -37,18 +37,35 @@ export default function EditProfileModal({
 
     if (!form.address.trim()) newErrors.address = "Address required"
 
+    if (form.email && !/\S+@\S+\.\S+/.test(form.email)) {
+      newErrors.email = "Invalid email format";
+    }
+    if (form.website.trim()) {
+      // This regex checks for common patterns like www.google.com or https://google.com
+      const urlPattern = /^(https?:\/\/)?([a-zA-Z0-9-]+\.)+[a-zA-Z]{2,6}(\/[a-zA-Z0-9._~:/?#[\]@!$&'()*+,;=%-]*)?$/;
+      if (!urlPattern.test(form.website.trim())) {
+        newErrors.website = "Enter a valid website (e.g., www.gym.com)";
+      }
+    }
+
     return newErrors
   }
 
   const handleSave = () => {
+    setLoading(true);
     const validation = validate()
     if (Object.keys(validation).length > 0) {
       setErrors(validation)
       return
     }
 
-    setProfile(form)
+    setProfile({...form})
     setOpen(false)
+    setTimeout(() => {
+      setLoading(false);
+      toast.success("Profile details updated successfully.");
+      setOpen(false);
+    }, 1000);
   }
 
   return (
@@ -117,6 +134,44 @@ export default function EditProfileModal({
             <p className="text-red-500 text-xs min-h-[16px]">
               {errors.address}
             </p>
+          </div>
+
+          {/* Email */}
+          <div>
+            <Label className="mb-3">Email</Label>
+            <Input
+              type="email"
+              value={form.email}
+              onChange={(e) =>
+                setForm({ ...form, email: e.target.value })
+              }
+            />
+            <p className="text-red-500 text-xs min-h-[16px]">
+              {errors.email}
+            </p>
+          </div>
+
+          {/* Website */}
+          <div>
+            <Label className="mb-3">Website (Optional)</Label>
+            <Input
+              placeholder="www.yourgym.com"
+              value={form.website}
+              onChange={(e) => setForm({ ...form, website: e.target.value })}
+            />
+            <p className="text-red-500 text-xs min-h-[16px]">
+              {errors.website}
+            </p>
+          </div>
+
+          {/* Google Maps Link */}
+          <div>
+            <Label className="mb-3">Google Maps URL</Label>
+            <Input
+              placeholder="Paste Google Maps link here"
+              value={form.mapLink}
+              onChange={(e) => setForm({ ...form, mapLink: e.target.value })}
+            />
           </div>
 
         </div>

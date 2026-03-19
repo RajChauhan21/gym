@@ -1,15 +1,13 @@
 import { SidebarTrigger } from "@/components/ui/sidebar"
 import { Button } from "@/components/ui/button"
 import { Moon, Sun } from "lucide-react"
-import { useState } from "react"
+import { useTheme } from "../../contexts/ThemeContext"
 
 export default function Topbar() {
-  const [dark, setDark] = useState(false)
+  // const [dark, setDark] = useState(false)
+  const { dark, toggleDark } = useTheme();
 
-  const toggleDark = () => {
-    setDark(!dark)
-    document.documentElement.classList.toggle("dark")
-  }
+
 
   return (
     <header className="flex items-center justify-between p-4 border-b bg-white dark:bg-black dark:border-gray-700">

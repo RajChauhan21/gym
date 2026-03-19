@@ -58,7 +58,7 @@ export default function AddPlanModal({ open, setOpen, plans, setPlans, editPlan,
   return (
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger asChild>
-        <Button onClick={() => setOpen(true)} className="mb-4">
+        <Button onClick={() => setOpen(true)} className="mb-4 dark:bg-white dark:text-black">
           {editPlan ? "Edit Plan" : "+ Add Plan"}
         </Button>
       </DialogTrigger>
