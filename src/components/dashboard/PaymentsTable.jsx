@@ -5,17 +5,23 @@ import {
   TableHead,
   TableHeader,
   TableRow,
-} from "@/components/ui/table"
+} from "@/components/ui/table";
 
-import { Badge } from "@/components/ui/badge"
-import { cn } from "@/lib/utils"
+import { Badge } from "@/components/ui/badge";
+import { cn } from "@/lib/utils";
 import { Card } from "@/components/ui/card";
 import { TrendingUp, AlertCircle, CheckCircle2, Search } from "lucide-react";
 import { useState } from "react";
-import { Label } from "@/components/ui/label"
-import { Input } from "@/components/ui/input"
-import { Button } from "@/components/ui/button"
-import { Select, SelectTrigger, SelectValue, SelectContent, SelectItem } from "@/components/ui/select"
+import { Label } from "@/components/ui/label";
+import { Input } from "@/components/ui/input";
+import { Button } from "@/components/ui/button";
+import {
+  Select,
+  SelectTrigger,
+  SelectValue,
+  SelectContent,
+  SelectItem,
+} from "@/components/ui/select";
 import {
   Dialog,
   DialogContent,
@@ -23,9 +29,8 @@ import {
   DialogTitle,
   DialogTrigger,
   DialogFooter,
-  DialogDescription
-} from "@/components/ui/dialog"
-
+  DialogDescription,
+} from "@/components/ui/dialog";
 
 export default function PaymentsTable() {
   const payments = [
@@ -181,10 +186,12 @@ export default function PaymentsTable() {
       time: "6:00 PM",
       status: "Success",
     },
-  ]
+  ];
 
-  const totalRevenue = payments.filter(p => p.status === "Success").reduce((acc, curr) => acc + curr.amount, 0);
-  const failedCount = payments.filter(p => p.status === "Failed").length;
+  const totalRevenue = payments
+    .filter((p) => p.status === "Success")
+    .reduce((acc, curr) => acc + curr.amount, 0);
+  const failedCount = payments.filter((p) => p.status === "Failed").length;
 
   const [searchTerm, setSearchTerm] = useState("");
   const [filterPlan, setFilterPlan] = useState("all");
@@ -217,8 +224,10 @@ export default function PaymentsTable() {
             <TrendingUp className="size-5" />
           </div>
           <div>
-            <p className="text-[10px] uppercase font-bold text-muted-foreground">Total Collected</p>
-            <p className="text-xl font-bold">₹{totalRevenue}</p>
+            <p className="text-[10px] uppercase font-bold text-muted-foreground">
+              Total Collected
+            </p>
+            <p className="text-xl font-bold dark:text-white">₹{totalRevenue}</p>
           </div>
         </Card>
 
@@ -227,7 +236,9 @@ export default function PaymentsTable() {
             <AlertCircle className="size-5" />
           </div>
           <div>
-            <p className="text-[10px] uppercase font-bold text-muted-foreground">Failed Attempts</p>
+            <p className="text-[10px] uppercase font-bold text-muted-foreground">
+              Failed Attempts
+            </p>
             <p className="text-xl font-bold text-red-600">{failedCount}</p>
           </div>
         </Card>
@@ -237,8 +248,10 @@ export default function PaymentsTable() {
             <CheckCircle2 className="size-5" />
           </div>
           <div>
-            <p className="text-[10px] uppercase font-bold text-muted-foreground">Transactions</p>
-            <p className="text-xl font-bold">{payments.length}</p>
+            <p className="text-[10px] uppercase font-bold text-muted-foreground">
+              Transactions
+            </p>
+            <p className="text-xl font-bold dark:text-white">{payments.length}</p>
           </div>
         </Card>
       </div>
@@ -246,7 +259,10 @@ export default function PaymentsTable() {
       {/* --- MOBILE FILTER BUTTON --- */}
       <Dialog open={isFilterOpen} onOpenChange={setIsFilterOpen}>
         <DialogTrigger asChild>
-          <Button variant="outline" className="md:hidden flex gap-2 rounded-full shadow-sm">
+          <Button
+            variant="outline"
+            className="md:hidden flex gap-2 rounded-full shadow-sm w-full mb-2"
+          >
             <Search className="size-4" />
             <span>Search & Filter</span>
           </Button>
@@ -263,7 +279,9 @@ export default function PaymentsTable() {
           <div className="space-y-4 py-4">
             {/* 1. Name Input */}
             <div className="space-y-2">
-              <Label className="text-xs font-bold uppercase text-muted-foreground">Member Name</Label>
+              <Label className="text-xs font-bold uppercase text-muted-foreground">
+                Member Name
+              </Label>
               <Input
                 placeholder="Type a name..."
                 value={searchTerm}
@@ -273,9 +291,13 @@ export default function PaymentsTable() {
 
             {/* 2. Plan Select */}
             <div className="space-y-2">
-              <Label className="text-xs font-bold uppercase text-muted-foreground">Plan Type</Label>
+              <Label className="text-xs font-bold uppercase text-muted-foreground">
+                Plan Type
+              </Label>
               <Select value={filterPlan} onValueChange={setFilterPlan}>
-                <SelectTrigger><SelectValue placeholder="All Plans" /></SelectTrigger>
+                <SelectTrigger>
+                  <SelectValue placeholder="All Plans" />
+                </SelectTrigger>
                 <SelectContent>
                   <SelectItem value="all">All Plans</SelectItem>
                   <SelectItem value="Gold">Gold</SelectItem>
@@ -286,9 +308,13 @@ export default function PaymentsTable() {
 
             {/* 3. Status Select */}
             <div className="space-y-2">
-              <Label className="text-xs font-bold uppercase text-muted-foreground">Payment Status</Label>
+              <Label className="text-xs font-bold uppercase text-muted-foreground">
+                Payment Status
+              </Label>
               <Select value={filterStatus} onValueChange={setFilterStatus}>
-                <SelectTrigger><SelectValue placeholder="All Status" /></SelectTrigger>
+                <SelectTrigger>
+                  <SelectValue placeholder="All Status" />
+                </SelectTrigger>
                 <SelectContent>
                   <SelectItem value="all">All Status</SelectItem>
                   <SelectItem value="Success">Success</SelectItem>
@@ -300,18 +326,33 @@ export default function PaymentsTable() {
             {/* 4. Date Range */}
             <div className="grid grid-cols-2 gap-4">
               <div className="space-y-2">
-                <Label className="text-xs font-bold uppercase text-muted-foreground">From</Label>
-                <Input type="date" value={dateFrom} onChange={(e) => setDateFrom(e.target.value)} />
+                <Label className="text-xs font-bold uppercase text-muted-foreground">
+                  From
+                </Label>
+                <Input
+                  type="date"
+                  value={dateFrom}
+                  onChange={(e) => setDateFrom(e.target.value)}
+                />
               </div>
               <div className="space-y-2">
-                <Label className="text-xs font-bold uppercase text-muted-foreground">To</Label>
-                <Input type="date" value={dateTo} onChange={(e) => setDateTo(e.target.value)} />
+                <Label className="text-xs font-bold uppercase text-muted-foreground">
+                  To
+                </Label>
+                <Input
+                  type="date"
+                  value={dateTo}
+                  onChange={(e) => setDateTo(e.target.value)}
+                />
               </div>
             </div>
           </div>
 
           <DialogFooter>
-            <Button onClick={() => setIsFilterOpen(false)} className="w-full rounded-full">
+            <Button
+              onClick={() => setIsFilterOpen(false)}
+              className="w-full rounded-full"
+            >
               Apply Filters
             </Button>
           </DialogFooter>
@@ -323,7 +364,9 @@ export default function PaymentsTable() {
         <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-5 gap-4 items-end">
           {/* Search by Name */}
           <div className="space-y-1.5">
-            <Label className="text-xs font-bold uppercase text-muted-foreground">Member Name</Label>
+            <Label className="text-xs font-bold uppercase text-muted-foreground">
+              Member Name
+            </Label>
             <Input
               placeholder="Search name..."
               value={searchTerm}
@@ -333,9 +376,13 @@ export default function PaymentsTable() {
 
           {/* Plan Filter */}
           <div className="space-y-1.5">
-            <Label className="text-xs font-bold uppercase text-muted-foreground">Plan</Label>
+            <Label className="text-xs font-bold uppercase text-muted-foreground">
+              Plan
+            </Label>
             <Select value={filterPlan} onValueChange={setFilterPlan}>
-              <SelectTrigger><SelectValue placeholder="All Plans" /></SelectTrigger>
+              <SelectTrigger>
+                <SelectValue placeholder="All Plans" />
+              </SelectTrigger>
               <SelectContent>
                 <SelectItem value="all">All Plans</SelectItem>
                 <SelectItem value="Gold">Gold</SelectItem>
@@ -347,9 +394,13 @@ export default function PaymentsTable() {
 
           {/* Status Filter */}
           <div className="space-y-1.5">
-            <Label className="text-xs font-bold uppercase text-muted-foreground">Status</Label>
+            <Label className="text-xs font-bold uppercase text-muted-foreground">
+              Status
+            </Label>
             <Select value={filterStatus} onValueChange={setFilterStatus}>
-              <SelectTrigger><SelectValue placeholder="All Status" /></SelectTrigger>
+              <SelectTrigger>
+                <SelectValue placeholder="All Status" />
+              </SelectTrigger>
               <SelectContent>
                 <SelectItem value="all">All Status</SelectItem>
                 <SelectItem value="Success">Success</SelectItem>
@@ -360,25 +411,39 @@ export default function PaymentsTable() {
 
           {/* Date From */}
           <div className="space-y-1.5">
-            <Label className="text-xs font-bold uppercase text-muted-foreground">From Date</Label>
-            <Input type="date" value={dateFrom} onChange={(e) => setDateFrom(e.target.value)} />
+            <Label className="text-xs font-bold uppercase text-muted-foreground">
+              From Date
+            </Label>
+            <Input
+              type="date"
+              value={dateFrom}
+              onChange={(e) => setDateFrom(e.target.value)}
+            />
           </div>
 
           {/* Date To */}
           <div className="space-y-1.5">
-            <Label className="text-xs font-bold uppercase text-muted-foreground">To Date</Label>
-            <Input type="date" value={dateTo} onChange={(e) => setDateTo(e.target.value)} />
+            <Label className="text-xs font-bold uppercase text-muted-foreground">
+              To Date
+            </Label>
+            <Input
+              type="date"
+              value={dateTo}
+              onChange={(e) => setDateTo(e.target.value)}
+            />
           </div>
         </div>
       </Card>
 
       {/* <div className="bg-white dark:bg-white-900 rounded-2xl shadow p-4"> */}
-      <div className="bg-card text-card-foreground rounded-xl shadow border dark:border-gray-800 p-6 md:p-8">
+      <div className="bg-card text-card-foreground rounded-xl shadow border dark:border-gray-800 p-3 md:p-8">
         <div className="overflow-auto max-h-[400px] md:max-h-[600px]">
           <Table>
             <TableHeader className="sticky top-0 z-30 bg-card">
               <TableRow>
-                <TableHead className="sticky left-0 top-0 z-30 bg-card min-w-[150px] shadow-[2px_0_5px_-2px_rgba(0,0,0,0.1)] dark:shadow-[2px_0_5px_-2px_rgba(0,0,0,0.5)] dark:text-gray-500">Name</TableHead>
+                <TableHead className="sticky left-0 top-0 z-30 bg-card min-w-[150px] shadow-[2px_0_5px_-2px_rgba(0,0,0,0.1)] dark:shadow-[2px_0_5px_-2px_rgba(0,0,0,0.5)] dark:text-gray-500">
+                  Name
+                </TableHead>
                 <TableHead className="dark:text-gray-500">Plan</TableHead>
                 <TableHead className="dark:text-gray-500">Amount</TableHead>
                 <TableHead className="dark:text-gray-500">Date</TableHead>
@@ -387,13 +452,17 @@ export default function PaymentsTable() {
               </TableRow>
             </TableHeader>
 
-            <TableBody >
+            <TableBody>
               {filteredPayments.map((payment, index) => (
                 <TableRow key={index} className="bg-red-50 hover:bg-yellow-50">
-                  <TableCell className={cn(
-                    "sticky left-0 z-10 font-bold shadow-[2px_0_5px_-2px_rgba(0,0,0,0.1)] dark:shadow-[2px_0_5px_-2px_rgba(0,0,0,0.5)] bg-card min-w-[40px] max-w-[40px]"
-                    // Use standard bg for the sticky cell so it's opaque
-                  )}>{payment.name}</TableCell>
+                  <TableCell
+                    className={cn(
+                      "sticky left-0 z-10 font-bold shadow-[2px_0_5px_-2px_rgba(0,0,0,0.1)] dark:shadow-[2px_0_5px_-2px_rgba(0,0,0,0.5)] bg-card min-w-[40px] max-w-[40px]",
+                      // Use standard bg for the sticky cell so it's opaque
+                    )}
+                  >
+                    {payment.name}
+                  </TableCell>
                   <TableCell>{payment.plan}</TableCell>
                   <TableCell>₹{payment.amount}</TableCell>
                   <TableCell>{payment.date}</TableCell>
@@ -416,6 +485,6 @@ export default function PaymentsTable() {
           </Table>
         </div>
       </div>
-    </div >
-  )
+    </div>
+  );
 }
