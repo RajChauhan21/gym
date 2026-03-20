@@ -14,6 +14,14 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Card } from "@/components/ui/card";
 import {
+  Pagination,
+  PaginationContent,
+  PaginationItem,
+  PaginationLink,
+  PaginationNext,
+  PaginationPrevious
+} from "@/components/ui/pagination";
+import {
   Dialog,
   DialogContent,
   DialogHeader,
@@ -173,6 +181,16 @@ export default function MembersTable() {
       (!toDate || memberExpiry <= toDate);
     return matchesName && matchesPlan && matchesStatus && matchesExpiryRange;
   });
+
+  // 1. Pagination State
+  const [currentPage, setCurrentPage] = useState(1);
+  const itemsPerPage = 10;
+
+  // 2. Calculate Sliced Data
+  const totalPages = Math.ceil(filteredMembers.length / itemsPerPage);
+  const startIndex = (currentPage - 1) * itemsPerPage;
+  const currentData = filteredMembers.slice(startIndex, startIndex + itemsPerPage);
+  const emptyRows = itemsPerPage - currentData.length;
 
   const resetFilters = () => {
     setSearchTerm("");
@@ -398,57 +416,55 @@ export default function MembersTable() {
       </Card>
 
       <div className="bg-card text-card-foreground rounded-xl shadow border dark:border-gray-800 p-2 md:p-8">
-        <div className="overflow-auto max-h-[400px] md:max-h-[600px]">
+        <div className="overflow-auto h-[490px]">
           <Table>
             <TableHeader>
               <TableRow>
+                {/* STICKY NAME COLUMN */}
                 <TableHead className="sticky left-0 z-20 bg-card min-w-[150px] shadow-[2px_0_5px_-2px_rgba(0,0,0,0.1)] dark:shadow-[2px_0_5px_-2px_rgba(0,0,0,0.5)] dark:text-gray-500">
                   Name
                 </TableHead>
-                <TableHead className="dark:text-gray-500">Plan</TableHead>
-                <TableHead className="dark:text-gray-500">Status</TableHead>
-                <TableHead className="dark:text-gray-500">Due Amount</TableHead>
-                <TableHead className="dark:text-gray-500">Expiry</TableHead>
-                <TableHead className="dark:text-gray-500">Action</TableHead>
+                <TableHead className="dark:text-gray-500 text-center">Plan</TableHead>
+                <TableHead className="dark:text-gray-500 text-center">Status</TableHead>
+                <TableHead className="dark:text-gray-500 text-center">Due Amount</TableHead>
+                <TableHead className="dark:text-gray-500 text-center">Expiry</TableHead>
+                <TableHead className="dark:text-gray-500 text-center">Action</TableHead>
               </TableRow>
             </TableHeader>
 
             <TableBody>
-              {filteredMembers.map((member, index) => (
+              {currentData.map((member, index) => (
                 <TableRow
                   key={index}
-                  className={member.due > 0 ? "bg-blue-50" : "bg-yellow-50"}
+                  className={member.due > 0 ? "bg-red-50/30" : "bg-green-50/30"}
                 >
                   <TableCell
                     className={cn(
-                      "sticky left-0 z-10 font-bold shadow-[2px_0_5px_-2px_rgba(0,0,0,0.1)] dark:shadow-[2px_0_5px_-2px_rgba(0,0,0,0.5)]",
-                      // Use standard bg for the sticky cell so it's opaque
-                      member.due > 0 ? "bg-[#fff5f5]" : "bg-card",
+                      "sticky left-0 z-10 font-bold shadow-[2px_0_5px_-2px_rgba(0,0,0,0.1)] dark:shadow-[2px_0_5px_-2px_rgba(0,0,0,0.5)] text-center",
+                      member.due > 0 ? "bg-[#fff5f5]" : "bg-card"
                     )}
                   >
                     {member.name}
                   </TableCell>
-                  <TableCell>{member.plan}</TableCell>
-
-                  <TableCell>
+                  <TableCell className="text-center">{member.plan}</TableCell>
+                  <TableCell className="text-center">
                     <Badge
-                      className={
-                        member.due === 0
-                          ? "bg-green-500 rounded-full text-black"
-                          : "bg-red-500 rounded-full text-black"
-                      }
+                      variant={member.due === 0 ? "success" : "destructive"}
+                      className={cn(
+                        "rounded-full",
+                        member.due === 0 ? "bg-green-500 text-white" : "bg-red-500 text-white"
+                      )}
                     >
                       {member.due === 0 ? "Paid" : "Pending"}
                     </Badge>
                   </TableCell>
-
-                  <TableCell>{member.due}</TableCell>
-                  <TableCell>{member.expiry}</TableCell>
-                  <TableCell>
+                  <TableCell className="text-center">₹{member.due}</TableCell>
+                  <TableCell className="text-center">{member.expiry}</TableCell>
+                  <TableCell className="text-center">
                     {member.due > 0 && (
                       <button
                         onClick={() => sendWhatsAppReminder(member)}
-                        className="bg-green-500 text-white px-3 py-1 rounded-lg"
+                        className="bg-green-600 hover:bg-green-700 text-white px-3 py-1 rounded-lg text-sm transition-colors"
                       >
                         Remind
                       </button>
@@ -456,10 +472,55 @@ export default function MembersTable() {
                   </TableCell>
                 </TableRow>
               ))}
+
+              {emptyRows > 0 && Array.from({ length: emptyRows }).map((_, index) => (
+                <TableRow key={`empty-${index}`} className="border-transparent">
+                  {/* We must match the number of columns (6) so the layout doesn't break */}
+                  <TableCell className="sticky left-0 bg-card py-6 border-transparent"></TableCell>
+                  <TableCell className="py-6 border-transparent"></TableCell>
+                  <TableCell className="py-6 border-transparent"></TableCell>
+                  <TableCell className="py-6 border-transparent"></TableCell>
+                  <TableCell className="py-6 border-transparent"></TableCell>
+                  <TableCell className="py-6 border-transparent"></TableCell>
+                </TableRow>
+              ))}
             </TableBody>
           </Table>
         </div>
       </div>
+
+      {/* 3. Pagination Controls */}
+      <div className="flex items-center justify-between px-2">
+        <p className="text-sm text-muted-foreground">
+          Showing {startIndex + 1} to {Math.min(startIndex + itemsPerPage, filteredMembers.length)} of {filteredMembers.length} members
+        </p>
+        <Pagination className="justify-end">
+          <PaginationContent>
+            <PaginationItem>
+              <PaginationPrevious
+                href="#"
+                onClick={(e) => { e.preventDefault(); if (currentPage > 1) setCurrentPage(currentPage - 1) }}
+                className={currentPage === 1 ? "pointer-events-none opacity-50" : "cursor-pointer"}
+              />
+            </PaginationItem>
+
+            <PaginationItem>
+              <PaginationLink className="cursor-default border-none">
+                Page {currentPage} of {totalPages}
+              </PaginationLink>
+            </PaginationItem>
+
+            <PaginationItem>
+              <PaginationNext
+                href="#"
+                onClick={(e) => { e.preventDefault(); if (currentPage < totalPages) setCurrentPage(currentPage + 1) }}
+                className={currentPage === totalPages ? "pointer-events-none opacity-50" : "cursor-pointer"}
+              />
+            </PaginationItem>
+          </PaginationContent>
+        </Pagination>
+      </div>
+
     </div>
   );
 }
